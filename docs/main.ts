@@ -127,7 +127,7 @@ function route() {
   const hash = location.hash;
   const open = destinations.get(hash);
   document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
-  if (!open) return;
+  if (typeof open !== "function") return;
   open();
   const dialog = find("dialog[open]");
   dialog.addEventListener(
