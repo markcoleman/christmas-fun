@@ -1,443 +1,264 @@
-/* Santa Tracker Specific Styles */
-
-:root {
-  --santa-red: #c41e3a;
-  --santa-green: #0f7a3e;
-  --santa-gold: #ffd700;
+.station {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 32%);
+  border: 2px solid var(--edge);
+  border-radius: 22px;
+  background: #122044;
+  overflow: hidden;
+  box-shadow: 0 8px #040a20;
 }
-
-.santa-header {
-  padding: 2rem;
-  text-align: center;
-  background: linear-gradient(
-    135deg,
-    rgba(196, 30, 58, 0.1) 0%,
-    rgba(15, 122, 62, 0.1) 100%
-  );
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.header-content {
-  max-width: 1200px;
-  margin: 0 auto;
+.map-frame {
   position: relative;
+  min-height: 435px;
+  isolation: isolate;
 }
-
-.back-link {
+#map {
   position: absolute;
-  left: 0;
-  top: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--primary-color);
-  text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.back-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateX(-5px);
-}
-
-.santa-header h1 {
-  margin: 0.5rem 0;
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, var(--santa-red) 0%, var(--santa-gold) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.santa-header p {
-  color: var(--text-color);
-  opacity: 0.8;
-  margin: 0.5rem 0 0;
-}
-
-.tracker-container {
-  max-width: 1400px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.control-panel {
-  padding: 1.5rem;
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  inset: 0;
+  background-color: #0e1e46;
+  background-image:
+    linear-gradient(#29467c55 1px, transparent 1px),
+    linear-gradient(90deg, #29467c55 1px, transparent 1px),
+    radial-gradient(#183464, #0d1d43);
+  background-size:
+    40px 40px,
+    40px 40px,
+    auto;
   font-family: inherit;
 }
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--santa-red) 0%, #d32f2f 100%);
+#map .leaflet-control-attribution {
+  background: #091536ce;
   color: white;
+  padding: 4px 8px;
+  border-radius: 6px 0 0;
 }
-
-.btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+#map .leaflet-control-attribution a {
+  color: #c7e0ff;
 }
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-color);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.speed-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 1;
-  min-width: 200px;
-}
-
-.speed-control label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-color);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-#speed-slider {
-  flex: 1;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  outline: none;
-  -webkit-appearance: none;
-}
-
-#speed-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  background: var(--santa-red);
-  cursor: pointer;
-  border-radius: 50%;
-  transition: all 0.3s ease;
-}
-
-#speed-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-
-#speed-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  background: var(--santa-red);
-  cursor: pointer;
-  border-radius: 50%;
+#map .leaflet-control-zoom {
   border: none;
-  transition: all 0.3s ease;
+  box-shadow: none;
 }
-
-#speed-slider::-moz-range-thumb:hover {
-  transform: scale(1.2);
+#map .leaflet-control-zoom a {
+  color: #deedff;
+  background: #0a1639;
+  border-color: #344f74;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
 }
-
-.map-info-container {
+.waypoint {
   display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 1.5rem;
-  min-height: 600px;
+  place-items: center;
 }
-
-.map-container {
-  height: 600px;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.waypoint::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--length);
+  height: 1.5px;
+  background: white;
+  transform-origin: left;
+  transform: rotate(var(--angle));
+  pointer-events: none;
+  z-index: -1;
 }
-
-.location-info {
-  padding: 1.5rem;
+.waypoint span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #e7505c;
+  box-shadow: 0 2px 6px #071329cc;
+}
+.waypoint.visited span {
+  background: var(--gold);
+  border-color: #feffce;
+}
+.santa-marker {
+  filter: drop-shadow(0 2px 5px #001127);
+}
+#overview {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  z-index: 700;
+  background: #0a1639;
+  border-color: #426692;
+}
+.flight-card {
+  padding: 26px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  max-height: 600px;
-  overflow-y: auto;
+  gap: 10px;
 }
-
-.location-info h2 {
+#status-row {
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+#status {
+  font-size: 15px;
+  color: var(--mint);
+}
+#sync {
+  font-size: 14px;
+  padding: 6px 11px;
+  min-height: 37px;
+}
+#city {
+  font-size: 40px;
+}
+#arrival {
+  color: var(--ice);
+  font-size: 14px;
+  margin-top: 7px;
+}
+#fact {
+  margin: 13px 0 17px;
+}
+.deliveries {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  margin-top: auto;
+}
+.deliveries strong {
+  font: 400 clamp(30px, 3.1vw, 40px)/1.2 var(--display);
+  color: var(--gold);
+}
+.flight-card label {
+  margin-bottom: -8px;
+  font-size: 14px;
+}
+.route-controls {
+  grid-column: 1/-1;
   display: flex;
+  gap: 32px;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  font-size: 1.5rem;
-  color: var(--primary-color);
+  border-top: 1px solid var(--edge);
+  padding: 22px 26px;
 }
-
-#location-details {
+.timeline {
   flex: 1;
 }
-
-.loading-state {
-  text-align: center;
-  padding: 2rem;
-  color: var(--text-color);
-  opacity: 0.7;
-}
-
-.location-card {
-  animation: slideIn 0.5s ease;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.location-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.5rem;
-  color: var(--santa-red);
-}
-
-.location-subtitle {
-  color: var(--text-color);
-  opacity: 0.8;
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.fun-fact {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 1rem;
-  border-radius: 8px;
-  border-left: 4px solid var(--santa-gold);
-  margin: 1rem 0;
-  line-height: 1.6;
-}
-
-.delivery-info {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--santa-green);
-  font-weight: 600;
-  margin-top: 1rem;
-}
-
-.stats {
-  display: grid;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.stat-item {
+.timeline label {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 6px;
+  font-size: 14px;
 }
-
-.stat-label {
-  color: var(--text-color);
-  opacity: 0.8;
-  font-size: 0.9rem;
-}
-
-.stat-value {
-  color: var(--primary-color);
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-
-.legend {
-  padding: 1.5rem;
-}
-
-.legend h3 {
-  margin: 0 0 1rem;
-  font-size: 1.2rem;
-  color: var(--primary-color);
-}
-
-.legend-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.legend-item {
+.speed {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text-color);
+  gap: 12px;
 }
-
-.legend-marker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  font-size: 1rem;
-}
-
-.legend-marker.current {
-  font-size: 1.2rem;
-}
-
-.legend-marker.visited {
-  color: var(--santa-green);
-  font-weight: bold;
-}
-
-.legend-marker.upcoming {
-  color: var(--text-color);
-  opacity: 0.5;
-}
-
-.legend-line {
-  width: 40px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--santa-red), var(--santa-gold));
-  border-radius: 2px;
-}
-
-.santa-footer {
-  text-align: center;
-  padding: 2rem;
-  margin-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.santa-footer p {
-  color: var(--text-color);
+.speed select {
   margin: 0;
-  line-height: 1.8;
+  min-width: 86px;
 }
-
-.highlight {
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .map-info-container {
-    grid-template-columns: 1fr;
-  }
-
-  .location-info {
-    max-height: 400px;
-  }
-}
-
-@media (max-width: 768px) {
-  .santa-header h1 {
-    font-size: 2rem;
-  }
-
-  .back-link {
-    position: static;
-    display: inline-flex;
-    margin-bottom: 1rem;
-  }
-
-  .controls {
+@media (max-width: 980px) {
+  .station {
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
   }
-
-  .speed-control {
-    flex-direction: column;
-    align-items: stretch;
+  .map-frame {
+    min-height: 0;
+    height: min(48vw, 430px);
+  }
+  .route-controls {
+    order: 1;
+    padding: 18px;
+    gap: 22px;
+  }
+  .flight-card {
+    order: 2;
+    border-top: 1px solid var(--edge);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 6px 25px;
+  }
+  .flight-details {
+    grid-row: 2/5;
+  }
+  #status-row {
+    grid-column: 1/-1;
+  }
+  #fact {
+    margin: 6px 0;
+  }
+  .deliveries {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .flight-card label {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  .subpage .wrap {
+    width: 93%;
+  }
+  .route-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 6px;
+    padding: 14px;
+  }
+  .timeline {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .speed {
+    font-size: 0;
+    gap: 0;
+  }
+  .speed select {
+    padding: 10px 7px;
+    min-width: 68px;
+  }
+  .flight-card {
+    display: flex;
+    padding: 16px;
+  }
+  .map-frame {
+    height: clamp(235px, 55vw, 380px);
+  }
+  .flight-card .row {
     width: 100%;
+    margin: 0;
   }
-
-  .map-container {
-    height: 400px;
+  #map .leaflet-control-zoom a {
+    width: 33px;
+    height: 33px;
+    line-height: 33px;
   }
-
-  .legend-items {
-    flex-direction: column;
-    gap: 0.75rem;
+  #overview {
+    width: 35px;
+    min-height: 35px;
+  }
+  .timeline label {
+    font-size: 13px;
+  }
+  .route-controls .row {
+    gap: 7px;
+  }
+  .route-controls .action {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .deliveries {
+    padding-top: 12px;
+  }
+  .flight-details {
+    min-height: 160px;
   }
 }
-
-/* Leaflet Popup Customization */
-.leaflet-popup-content-wrapper {
-  background: rgba(20, 20, 30, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  color: var(--text-color);
+#map .santa-marker .pixel {
+  width: 36px;
+  max-width: none;
 }
-
-.leaflet-popup-content {
-  margin: 1rem;
-  font-family: 'Inter', sans-serif;
-}
-
-.leaflet-popup-tip {
-  background: rgba(20, 20, 30, 0.95);
-}
-
-.popup-content h4 {
-  margin: 0 0 0.5rem;
-  color: var(--santa-red);
-  font-size: 1.2rem;
-}
-
-.popup-content p {
-  margin: 0.25rem 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.popup-content .popup-time {
-  color: var(--santa-gold);
-  font-weight: 500;
+#map .santa-marker {
+  pointer-events: none;
 }

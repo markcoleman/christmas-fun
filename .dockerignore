@@ -1,0 +1,14 @@
+# Only send inputs needed by the CLI and site builds.
+*
+!package.json
+!package-lock.json
+!LICENSE
+!*.ts
+!tsconfig*.json
+!story.*.json
+!carols.json
+!src/
+!docs/
+!scripts/
+!e2e/
+!__tests__/

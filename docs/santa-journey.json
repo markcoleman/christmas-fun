@@ -5,8 +5,8 @@
     "country": "Arctic",
     "lat": 90,
     "lng": 0,
-    "arrivalTime": "2025-12-24T18:00:00Z",
-    "funFact": "🎅 Santa begins his journey! The workshop elves have loaded 7.8 billion presents using an AI-optimized packing algorithm.",
+    "arrivalTime": "2026-12-24T18:00:00Z",
+    "funFact": "🎅 Pip has checked the maps twice, including the house at number zero. All 7.8 billion presents are aboard.",
     "deliveries": 0
   },
   {
@@ -15,9 +15,9 @@
     "country": "Japan",
     "lat": 35.6762,
     "lng": 139.6503,
-    "arrivalTime": "2025-12-24T18:30:00Z",
-    "funFact": "🎌 In Japan, Christmas Eve is celebrated with KFC! Santa's reindeer are particularly fond of the fried chicken stops here.",
-    "deliveries": 126000000
+    "arrivalTime": "2026-12-24T18:30:00Z",
+    "funFact": "🏮 The sleigh sails past Tokyo Tower. A child has left a drawing of Pip in the window. He tucks it under his hat.",
+    "deliveries": 1150000000
   },
   {
     "id": 3,
@@ -25,9 +25,9 @@
     "country": "Australia",
     "lat": -33.8688,
     "lng": 151.2093,
-    "arrivalTime": "2025-12-24T19:15:00Z",
-    "funFact": "🏖️ Santa surfs to some beach houses! Australians celebrate Christmas in summer—Santa trades his fur coat for board shorts.",
-    "deliveries": 151000000
+    "arrivalTime": "2026-12-24T19:15:00Z",
+    "funFact": "🏖️ Surfboards lean against a chimney. Pip borrows a beach umbrella and calls it his summer coat.",
+    "deliveries": 1290000000
   },
   {
     "id": 4,
@@ -35,9 +35,9 @@
     "country": "India",
     "lat": 19.076,
     "lng": 72.8777,
-    "arrivalTime": "2025-12-24T20:00:00Z",
-    "funFact": "🪔 Though Christmas isn't widely celebrated, Santa visits Christian communities and delivers presents alongside Diwali decorations!",
-    "deliveries": 179000000
+    "arrivalTime": "2026-12-24T20:00:00Z",
+    "funFact": "🌟 Santa follows a trail of star lanterns across Mumbai. A sea breeze sneaks a glittery star into the sleigh.",
+    "deliveries": 3200000000
   },
   {
     "id": 5,
@@ -45,9 +45,9 @@
     "country": "UAE",
     "lat": 25.2048,
     "lng": 55.2708,
-    "arrivalTime": "2025-12-24T20:45:00Z",
-    "funFact": "🏜️ Santa navigates through the world's tallest building, the Burj Khalifa! Desert deliveries require special sand-proof present wrapping.",
-    "deliveries": 188000000
+    "arrivalTime": "2026-12-24T20:45:00Z",
+    "funFact": "🏜️ A gust of sand takes the labels off two parcels. The one that squeaks goes to the dog.",
+    "deliveries": 3700000000
   },
   {
     "id": 6,
@@ -55,9 +55,9 @@
     "country": "Russia",
     "lat": 55.7558,
     "lng": 37.6173,
-    "arrivalTime": "2025-12-24T21:30:00Z",
-    "funFact": "🏛️ Santa meets Ded Moroz (Grandfather Frost)! They compare sleigh technology and discuss optimal gift delivery algorithms.",
-    "deliveries": 332000000
+    "arrivalTime": "2026-12-24T21:30:00Z",
+    "funFact": "🏛️ Santa and Grandfather Frost swap route maps. Both have circled the same spot for a cocoa break.",
+    "deliveries": 4030000000
   },
   {
     "id": 7,
@@ -65,9 +65,9 @@
     "country": "France",
     "lat": 48.8566,
     "lng": 2.3522,
-    "arrivalTime": "2025-12-24T22:15:00Z",
-    "funFact": "🥐 In Provence, they traditionally eat 13 desserts on Christmas! Santa samples a few while deploying presents via Eiffel Tower relay.",
-    "deliveries": 399000000
+    "arrivalTime": "2026-12-24T22:15:00Z",
+    "funFact": "🥐 A bakery leaves out a bag of warm croissants. Pip saves the smallest one for the lighthouse keeper.",
+    "deliveries": 4520000000
   },
   {
     "id": 8,
@@ -75,9 +75,9 @@
     "country": "United Kingdom",
     "lat": 51.5074,
     "lng": -0.1278,
-    "arrivalTime": "2025-12-24T22:45:00Z",
-    "funFact": "☕ Santa stops for tea and mince pies! British children leave out carrots for Rudolph, who rates them 5 stars every year.",
-    "deliveries": 466000000
+    "arrivalTime": "2026-12-24T22:45:00Z",
+    "funFact": "☕ Santa stops for a mince pie and spots a tiny reindeer-sized cup of tea. Somebody remembered the carrots, too.",
+    "deliveries": 4740000000
   },
   {
     "id": 9,
@@ -85,9 +85,9 @@
     "country": "Nigeria",
     "lat": 6.5244,
     "lng": 3.3792,
-    "arrivalTime": "2025-12-24T23:00:00Z",
-    "funFact": "🎉 Christmas in Nigeria is celebrated with huge family gatherings! Santa joins in the jollof rice feasts (reindeer approved!).",
-    "deliveries": 672000000
+    "arrivalTime": "2026-12-24T23:00:00Z",
+    "funFact": "🎉 Across the lagoon, a boat is blinking its lights in time with the sleigh bells. Pip blinks his lantern back.",
+    "deliveries": 6030000000
   },
   {
     "id": 10,
@@ -95,9 +95,9 @@
     "country": "Brazil",
     "lat": -22.9068,
     "lng": -43.1729,
-    "arrivalTime": "2025-12-24T23:30:00Z",
-    "funFact": "🏖️ Santa surfs again! Brazilians celebrate with beach barbecues. Christ the Redeemer helps guide Santa's approach vector.",
-    "deliveries": 884000000
+    "arrivalTime": "2026-12-24T23:30:00Z",
+    "funFact": "🏖️ A rooftop band in Rio is missing a drummer. Nine reindeer tap in with thirty-six hooves.",
+    "deliveries": 6580000000
   },
   {
     "id": 11,
@@ -105,9 +105,9 @@
     "country": "USA",
     "lat": 40.7128,
     "lng": -74.006,
-    "arrivalTime": "2025-12-25T00:00:00Z",
-    "funFact": "🗽 Times Square lights guide Santa in! The Rockefeller tree serves as a landing beacon with 50,000 LED lights (verified by GitHub Actions).",
-    "deliveries": 1215000000
+    "arrivalTime": "2026-12-25T00:00:00Z",
+    "funFact": "🗽 Santa spots Times Square. Pip gets a photo by the Rockefeller Center tree to go with his drawing from Tokyo.",
+    "deliveries": 6980000000
   },
   {
     "id": 12,
@@ -115,9 +115,9 @@
     "country": "Mexico",
     "lat": 19.4326,
     "lng": -99.1332,
-    "arrivalTime": "2025-12-25T00:30:00Z",
-    "funFact": "🎊 Las Posadas celebrations continue! Santa delivers tamales-scented presents and joins the piñata festivities.",
-    "deliveries": 1343000000
+    "arrivalTime": "2026-12-25T00:30:00Z",
+    "funFact": "🎊 The sleigh passes a courtyard full of star-shaped piñatas. A tiny paper star catches on Pip’s hat.",
+    "deliveries": 7360000000
   },
   {
     "id": 13,
@@ -125,9 +125,9 @@
     "country": "USA",
     "lat": 34.0522,
     "lng": -118.2437,
-    "arrivalTime": "2025-12-25T01:00:00Z",
-    "funFact": "🌟 Hollywood celebrities leave out gourmet cookies! Santa's sleigh gets a cameo in several security camera systems.",
-    "deliveries": 1393000000
+    "arrivalTime": "2026-12-25T01:00:00Z",
+    "funFact": "🌟 A film crew catches the sleigh in the background. Everyone agrees the special effects are a little over the top.",
+    "deliveries": 7780000000
   },
   {
     "id": 14,
@@ -135,9 +135,9 @@
     "country": "USA (Hawaii)",
     "lat": 21.3099,
     "lng": -157.8581,
-    "arrivalTime": "2025-12-25T01:30:00Z",
-    "funFact": "🌺 Mele Kalikimaka! Santa trades his sleigh for an outrigger canoe to reach remote island homes. Reindeer enjoy the tropical break!",
-    "deliveries": 1394400000
+    "arrivalTime": "2026-12-25T01:30:00Z",
+    "funFact": "🌺 One box left. Pip checks the tag. The brass telescope for Zero, Lighthouse Lane is coming home with them.",
+    "deliveries": 7799999999
   },
   {
     "id": 15,
@@ -145,8 +145,8 @@
     "country": "Arctic",
     "lat": 90,
     "lng": 0,
-    "arrivalTime": "2025-12-25T02:00:00Z",
-    "funFact": "🏠 Santa returns home! All 7.8B+ presents delivered successfully. The elves run a retrospective while Mrs. Claus prepares hot cocoa.",
+    "arrivalTime": "2026-12-25T02:00:00Z",
+    "funFact": "🏠 The keeper has her telescope. Santa and Pip flash their lantern from the snowy hill. Across the sea, a light flashes back.",
     "deliveries": 7800000000
   }
 ]

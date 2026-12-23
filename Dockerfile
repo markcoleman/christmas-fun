@@ -1,40 +1,22 @@
-# ============================
-# 1) Builder Stage
-# ============================
-FROM node:18-alpine AS builder
-
+FROM node:24-alpine AS build
 WORKDIR /app
-
-# Copy package.json + package-lock.json first for caching
 COPY package*.json ./
-
-# Install all dependencies (including dev) so we can build
-RUN npm install
-
-# Copy the rest of your source (TS files, etc.)
+RUN npm ci --ignore-scripts
 COPY . .
+RUN npm run build:cli
 
-# Build TypeScript -> JavaScript
-RUN npm run build  # e.g. "tsc" or whatever your "build" script is in package.json
+# Optional static site. The default image still runs the terminal story.
+FROM build AS web-build
+RUN npm run build:web
 
-# ============================
-# 2) Final Stage
-# ============================
-FROM node:18-alpine
+FROM nginx:alpine AS site
+COPY --from=web-build /app/dist/site/ /usr/share/nginx/html/
 
+FROM node:24-alpine AS cli
 WORKDIR /app
-
-# Copy only the compiled JS output plus package*.json
-COPY --from=builder /app/dist ./dist
 COPY package*.json ./
-
-# Install production-only dependencies
-RUN npm install --omit=dev --ignore-scripts
-
-# Force Chalk to use color
-ENV FORCE_COLOR=1
-
-ENV LANGUAGE=en
-
-# Run the compiled code by default
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY --from=build /app/dist ./dist
+USER node
+ENV FORCE_COLOR=1 LANGUAGE=en
 CMD ["node", "dist/index.js"]

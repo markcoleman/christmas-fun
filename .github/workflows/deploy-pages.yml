@@ -1,17 +1,29 @@
-name: Deploy to GitHub Pages
+name: Deploy the village to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - 'docs/**'
+      - "docs/**"
+      - "src/shared/**"
+      - "scripts/**"
+      - "story.*.json"
+      - "carols.json"
+      - "package*.json"
+      - "tsconfig*.json"
+      - "vite.config.ts"
+      - "LICENSE"
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -20,17 +32,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          path: './docs'
-          
-      - name: Deploy to GitHub Pages
-        id: deployment
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+      - id: deployment
         uses: actions/deploy-pages@v4

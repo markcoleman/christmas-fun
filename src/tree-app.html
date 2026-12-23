@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tree Lights</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+      background: #101e42;
+      color: #f6f8ff;
+      font:
+        600 15px/1.45 system-ui,
+        sans-serif;
+    }
+    h1 {
+      font-size: 24px;
+      color: #ffdf78;
+      margin: 0;
+    }
+    p {
+      margin: 10px auto;
+      max-width: 40ch;
+    }
+    #grid {
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, min(21vw, 65px));
+      gap: 12px;
+      justify-content: center;
+      background: radial-gradient(closest-side, #1b7352, transparent);
+    }
+    button {
+      border-radius: 12px;
+      background: #233960;
+      color: white;
+      font: inherit;
+      border: 2px solid #50699a;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    #grid button {
+      aspect-ratio: 1;
+      border-radius: 100%;
+      padding: 0;
+    }
+    button[aria-pressed="true"],
+    #next {
+      background: #ffde6d;
+      color: #412413;
+      border-color: #fff3aa;
+      box-shadow: 0 0 13px #ffde6d7d;
+    }
+    button:focus-visible {
+      outline: 3px solid #75efdf;
+      outline-offset: 3px;
+    }
+    #status {
+      color: #ffde6d;
+    }
+  </style>
+  <h1>★ Tree Lights</h1>
+  <p>
+    Light every bulb. Each tap flips one bulb and its neighbors above, below,
+    left and right.
+  </p>
+  <div id="grid"></div>
+  <p id="status" role="status"></p>
+  <button id="hint">Hint</button>
+  <button id="reset">Reset</button>
+  <button id="next" hidden>Next level</button>
+  <script></script>
+</html>

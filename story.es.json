@@ -1,147 +1,151 @@
 [
   {
-    "text": "Érase una vez, en una base de código lejana, muy lejana...\n",
+    "text": "Era Nochebuena de 2026.",
+    "page": 1,
     "color": "cyan",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Era la noche antes de Navidad 2025, y en todo el repositorio...",
+    "text": "Cerré la última tarea y guardé los cambios.",
+    "page": 1,
     "color": "cyan",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "No fallaba ni un solo pipeline—Copilot los había arreglado ya.\n",
+    "text": "Dejé las botas abajo y colgué mi gorro.",
+    "page": 1,
     "color": "cyan",
-    "delay": 1500
+    "delay": 1100
   },
   {
-    "text": "Las Pull Requests estaban cuidadosamente alineadas en la tubería,",
+    "text": "Una ramita golpeó el cristal. Le devolví el toque.\n",
+    "page": 1,
+    "color": "cyan",
+    "delay": 1600
+  },
+  {
+    "text": "Era Pip, con su bufanda, un paquete y cara de apuro.",
+    "page": 2,
     "color": "green",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Con la esperanza de que el agente de IA pronto llegara.",
+    "text": "«¡Te falta uno! ¡Te he perseguido por medio pueblo!»",
+    "page": 2,
     "color": "green",
-    "delay": 1500
+    "delay": 1100
   },
   {
-    "text": "Los ingenieros descansaban muy cómodos en sus escritorios,",
+    "text": "La tinta ya casi se había congelado, pero pude leer",
+    "page": 2,
     "color": "green",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Mientras visiones de herramientas MCP danzaban en sus cabezas.\n",
+    "text": "«Para la farera del número cero de la calle del Faro».\n",
+    "page": 2,
     "color": "green",
-    "delay": 1500
+    "delay": 1600
   },
   {
-    "text": "Con las revisiones de Copilot completas y mensajes leídos,",
-    "color": "green",
-    "delay": 1000
-  },
-  {
-    "text": "Tomaron una siesta rápida, confiando en que el agente arreglaría el hilo.",
-    "color": "green",
-    "delay": 1500
-  },
-  {
-    "text": "Cuando, de pronto, en el canal de Slack surgió tal estrépito,",
+    "text": "Desperté a Copilot. Revisamos toda la calle.",
+    "page": 3,
     "color": "yellow",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Salté de mi escritorio de pie para ver qué sucedía.\n",
+    "text": "Había nueve casitas en perfecta fila.",
+    "page": 3,
     "color": "yellow",
-    "delay": 1500
+    "delay": 1100
   },
   {
-    "text": "Corrí hacia la terminal como un rayo,",
+    "text": "Mi agente consultó los mapas con una herramienta de MCP.",
+    "page": 3,
     "color": "yellow",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Abrí VS Code, esperando que el LLM no hubiese colapsado.",
+    "text": "Todas las rutas empezaban en el uno. ¿Quién decidió eso?\n",
+    "page": 3,
     "color": "yellow",
-    "delay": 1500
+    "delay": 1600
   },
   {
-    "text": "La luna iluminaba los bytes del código generado por IA,",
-    "color": "blue",
-    "delay": 1000
-  },
-  {
-    "text": "Dándoles el brillo de lanzamientos nocturnos a punto de explotar.\n",
-    "color": "blue",
-    "delay": 1500
-  },
-  {
-    "text": "Cuando, ante mis maravillados ojos, ¿qué debía aparecer?",
-    "color": "blue",
-    "delay": 1000
-  },
-  {
-    "text": "¡Un agente GitHub Copilot y ocho nuevos pull requests, vaya sorpresa!",
-    "color": "blue",
-    "delay": 1500
-  },
-  {
-    "text": "Con un pequeño agente de código, tan ágil y veloz,",
-    "color": "blue",
-    "delay": 1000
-  },
-  {
-    "text": "Supe de inmediato que debía ser San Nicolás... Espera, eso no está del todo bien...\n",
-    "color": "blue",
-    "delay": 1500
-  },
-  {
-    "text": "En realidad, era Copilot, con un gorro de Santa Claus.",
+    "text": "Encontré una línea que yo mismo había escrito en mayo.",
+    "page": 4,
     "color": "magenta",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Él silbó y gritó: '¡Todos los workflows están en verde, qué alegría!'",
+    "text": "Si un número parecía vacío, lo descartábamos.",
+    "page": 4,
     "color": "magenta",
-    "delay": 1500
+    "delay": 1100
   },
   {
-    "text": "Ejecutó todos los lints con precisión agéntica y valiente,",
+    "text": "¡Y el cero parecía vacío! Pip negó con la cabeza.",
+    "page": 4,
     "color": "magenta",
-    "delay": 1000
+    "delay": 1100
   },
   {
-    "text": "Desplegando el código fresco de GitHub Actions a producción.\n",
+    "text": "«¿Has probado a contar muñecos de nieve desde cero?»\n",
+    "page": 4,
     "color": "magenta",
-    "delay": 1500
+    "delay": 1600
   },
   {
-    "text": "\n----------------------------------------\n",
-    "color": "red",
-    "delay": 0
+    "text": "Una prueba, un arreglo y apareció un punto en el mapa.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
   },
   {
-    "text": "¡Felices Fiestas 2025 desde tu entorno de desarrollo con IA!",
-    "color": "bold",
-    "delay": 0
+    "text": "Volamos a un faro donde antes no había nada.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
   },
   {
-    "text": "¡Que tus agentes sean inteligentes y tus builds tranquilos!",
-    "color": "bold",
-    "delay": 0
+    "text": "La farera desenvolvió un pequeño telescopio de latón.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
   },
   {
-    "text": "\n----------------------------------------\n",
-    "color": "red",
-    "delay": 0
+    "text": "Lo apuntó al norte, más allá de la última colina.\n",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1600
   },
   {
-    "text": "~ Fin de nuestro inusual relato ~\n",
-    "color": "cyanBright",
-    "delay": 1000
-  },
-  {
-    "text": "** 🎄 ¡Feliz Navidad y Feliz Codificación! 🎄 **",
+    "text": "«Todos los años te veo partir solo.",
+    "page": 6,
     "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "Quería ver que llegabas bien a casa».",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "Ahora, al aterrizar, Pip y yo encendemos una luz.",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "Y junto al mar, otra luz nos responde. Buenas noches.\n",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1600
+  },
+  {
+    "text": "** 🎄 ¡Feliz Navidad y feliz programación! 🎄 **",
+    "color": "bold",
     "delay": 0
   }
 ]

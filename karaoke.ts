@@ -1,14 +1,9 @@
-// karaoke.ts
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import sourceCarols from "./carols.json" with { type: "json" };
+import { pathToFileURL } from "node:url";
 import chalk from "chalk";
 import readline from "readline";
 import { logWithDelay } from "./logWithDelay.js";
 import { santaClaus } from "./asciiArt.js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 interface LyricLine {
   line: string;
@@ -23,74 +18,43 @@ interface Carol {
   lyrics: LyricLine[];
 }
 
-let carolsData: Carol[] = [];
+const carolsData: Carol[] = sourceCarols;
 
-// Load carols data
-try {
-  const carolsPath = path.join(__dirname, "carols.json");
-  const raw = fs.readFileSync(carolsPath, "utf-8");
-  carolsData = JSON.parse(raw) as Carol[];
-} catch (err) {
-  console.error(chalk.red("Failed to load carols data. Exiting."), err);
-  process.exit(1);
-}
-
-/**
- * Create readline interface for user input
- */
-function createReadlineInterface() {
-  return readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
-}
-
-/**
- * Ask user a question and return their answer
- */
-function askQuestion(rl: readline.Interface, question: string): Promise<string> {
-  return new Promise((resolve) => {
-    rl.question(question, (answer) => {
-      resolve(answer.trim());
-    });
-  });
-}
+type Ask = (question: string) => Promise<string>;
+class EndOfInput extends Error {}
 
 /**
  * Display main menu and get user choice
  */
-async function showMainMenu(rl: readline.Interface): Promise<string> {
+async function showMainMenu(ask: Ask): Promise<string> {
   console.log(chalk.cyan("\n🎄🎅 Christmas Carol Karaoke 🎅🎄\n"));
   console.log(chalk.yellow("Select a mode:\n"));
   console.log(chalk.white("1. Sing-Along Mode (just enjoy the lyrics)"));
   console.log(chalk.white("2. Karaoke Mode (fill in the blanks!)"));
   console.log(chalk.white("3. Exit\n"));
 
-  const choice = await askQuestion(rl, chalk.green("Enter your choice (1-3): "));
+  const choice = await ask(chalk.green("Enter your choice (1-3): "));
   return choice;
 }
 
 /**
  * Display carol selection menu
  */
-async function selectCarol(rl: readline.Interface): Promise<Carol | null> {
+async function selectCarol(ask: Ask): Promise<Carol | null> {
   console.log(chalk.cyan("\n🎵 Available Carols:\n"));
-  
+
   carolsData.forEach((carol, index) => {
     console.log(
-      chalk.white(
-        `${index + 1}. ${carol.title} (${carol.difficulty})`,
-      ),
+      chalk.white(`${index + 1}. ${carol.title} (${carol.difficulty})`),
     );
   });
   console.log(chalk.white(`${carolsData.length + 1}. Random carol`));
   console.log(chalk.white(`${carolsData.length + 2}. Back to main menu\n`));
 
-  const choice = await askQuestion(
-    rl,
+  const choice = await ask(
     chalk.green(`Select a carol (1-${carolsData.length + 2}): `),
   );
-  const choiceNum = parseInt(choice, 10);
+  const choiceNum = Number(choice);
 
   if (choiceNum === carolsData.length + 2) {
     return null; // Back to menu
@@ -102,19 +66,23 @@ async function selectCarol(rl: readline.Interface): Promise<Carol | null> {
     return carolsData[randomIndex];
   }
 
-  if (choiceNum >= 1 && choiceNum <= carolsData.length) {
+  if (
+    Number.isInteger(choiceNum) &&
+    choiceNum >= 1 &&
+    choiceNum <= carolsData.length
+  ) {
     return carolsData[choiceNum - 1];
   }
 
   console.log(chalk.red("Invalid choice. Please try again."));
-  return await selectCarol(rl);
+  return await selectCarol(ask);
 }
 
 /**
  * Sing-Along Mode: Display lyrics line by line
  */
 async function singAlongMode(carol: Carol): Promise<void> {
-  console.clear();
+  if (process.stdout.isTTY) console.clear();
   console.log(chalk.cyan(`\n🎵 Now Singing: "${carol.title}" 🎵\n`));
   console.log(chalk.yellow("═".repeat(50)));
   console.log(chalk.yellow("Sing along with the lyrics!\n"));
@@ -128,7 +96,10 @@ async function singAlongMode(carol: Carol): Promise<void> {
     if (lyricLine.line === "") {
       await logWithDelay("", lyricLine.time);
     } else {
-      await logWithDelay(chalk.whiteBright(`🎶 ${lyricLine.line}`), lyricLine.time);
+      await logWithDelay(
+        chalk.whiteBright(`🎶 ${lyricLine.line}`),
+        lyricLine.time,
+      );
     }
   }
 
@@ -139,8 +110,8 @@ async function singAlongMode(carol: Carol): Promise<void> {
 /**
  * Karaoke Mode: Interactive fill-in-the-blank
  */
-async function karaokeMode(carol: Carol, rl: readline.Interface): Promise<void> {
-  console.clear();
+async function karaokeMode(carol: Carol, ask: Ask): Promise<void> {
+  if (process.stdout.isTTY) console.clear();
   console.log(chalk.cyan(`\n🎤 Karaoke Mode: "${carol.title}" 🎤\n`));
   console.log(chalk.yellow("═".repeat(50)));
   console.log(chalk.yellow("Fill in the missing words to earn points!\n"));
@@ -164,10 +135,7 @@ async function karaokeMode(carol: Carol, rl: readline.Interface): Promise<void> 
       console.log(chalk.whiteBright(`🎶 ${lineWithBlank}`));
 
       // Get user input
-      const userAnswer = await askQuestion(
-        rl,
-        chalk.green("(Your answer): "),
-      );
+      const userAnswer = await ask(chalk.green("(Your answer): "));
 
       // Check answer
       if (userAnswer.toLowerCase() === lyricLine.blank.toLowerCase()) {
@@ -184,7 +152,10 @@ async function karaokeMode(carol: Carol, rl: readline.Interface): Promise<void> 
       await logWithDelay("", 500);
     } else {
       // Regular line, just display it
-      await logWithDelay(chalk.whiteBright(`🎶 ${lyricLine.line}`), lyricLine.time);
+      await logWithDelay(
+        chalk.whiteBright(`🎶 ${lyricLine.line}`),
+        lyricLine.time,
+      );
     }
   }
 
@@ -198,7 +169,9 @@ async function karaokeMode(carol: Carol, rl: readline.Interface): Promise<void> 
   // Show performance message
   const percentage = totalBlanks > 0 ? (score / (totalBlanks * 10)) * 100 : 0;
   if (percentage === 100) {
-    console.log(chalk.cyanBright("🌟 Perfect! You're a Christmas carol master! 🌟\n"));
+    console.log(
+      chalk.cyanBright("🌟 Perfect! You're a Christmas carol master! 🌟\n"),
+    );
   } else if (percentage >= 70) {
     console.log(chalk.greenBright("🎅 Great job! Santa is impressed! 🎅\n"));
   } else if (percentage >= 40) {
@@ -211,51 +184,54 @@ async function karaokeMode(carol: Carol, rl: readline.Interface): Promise<void> 
 /**
  * Main karaoke function
  */
-export async function runKaraoke(): Promise<void> {
-  const rl = createReadlineInterface();
-
-  let running = true;
-
-  while (running) {
-    const mainChoice = await showMainMenu(rl);
-
-    switch (mainChoice) {
-      case "1": {
-        // Sing-Along Mode
-        const carol = await selectCarol(rl);
-        if (carol) {
-          await singAlongMode(carol);
-          await askQuestion(rl, chalk.cyan("Press Enter to continue..."));
-        }
-        break;
+export async function runKaraoke(
+  input: NodeJS.ReadableStream = process.stdin,
+  output: NodeJS.WritableStream = process.stdout,
+): Promise<void> {
+  const rl = readline.createInterface({ input, output, crlfDelay: Infinity });
+  // Keep pasted answers in the queue while previous lyrics are still playing.
+  const lines = rl[Symbol.asyncIterator]();
+  const ask: Ask = async (question) => {
+    output.write(question);
+    const result = await lines.next();
+    if (result.done) throw new EndOfInput();
+    return result.value.trim();
+  };
+  try {
+    for (;;) {
+      const choice = await showMainMenu(ask);
+      if (choice === "3") {
+        console.log(
+          chalk.greenBright("\n🎄 Thanks for singing! Merry Christmas! 🎄\n"),
+        );
+        return;
       }
-      case "2": {
-        // Karaoke Mode
-        const carol = await selectCarol(rl);
-        if (carol) {
-          await karaokeMode(carol, rl);
-          await askQuestion(rl, chalk.cyan("Press Enter to continue..."));
-        }
-        break;
-      }
-      case "3":
-        // Exit
-        console.log(chalk.greenBright("\n🎄 Thanks for singing! Merry Christmas! 🎄\n"));
-        running = false;
-        break;
-      default:
+      if (choice !== "1" && choice !== "2") {
         console.log(chalk.red("Invalid choice. Please try again."));
+        continue;
+      }
+      const carol = await selectCarol(ask);
+      if (!carol) continue;
+      if (choice === "1") await singAlongMode(carol);
+      else await karaokeMode(carol, ask);
+      await ask(chalk.cyan("Press Enter to continue..."));
     }
+  } catch (error) {
+    if (!(error instanceof EndOfInput)) throw error;
+  } finally {
+    rl.close();
   }
-
-  rl.close();
 }
 
 /**
  * If this file is run directly, start karaoke
  */
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   runKaraoke().catch((err) => {
-    console.error(chalk.red("An error occurred:", err));
+    console.error(chalk.red("Karaoke stopped."), err);
+    process.exitCode = 1;
   });
 }

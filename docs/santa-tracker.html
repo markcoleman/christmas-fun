@@ -2,177 +2,98 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Santa Tracker 2025 - Track Santa's Journey</title>
-    <meta
-      name="description"
-      content="Track Santa's journey around the world in real-time on Christmas Eve 2025!"
-    />
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Material Icons -->
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <!-- Leaflet CSS -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
-    <link href="main.css" rel="stylesheet" />
-    <link href="santa-tracker.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080e2f" />
+    <title>Santa Tracker · Christmas Fun 2026</title>
+    <link rel="apple-touch-icon" href="./tree-192.png" />
+    <link rel="manifest" href="./village.webmanifest" />
+    <link rel="icon" href="./tree.svg" />
   </head>
-
   <body>
-    <!-- SNOW LAYER -->
-    <div class="snowfall" aria-hidden="true">
-      <div class="snowflake" style="left: 10%; animation-duration: 5s"></div>
-      <div class="snowflake" style="left: 25%; animation-duration: 6s"></div>
-      <div class="snowflake" style="left: 45%; animation-duration: 4s"></div>
-      <div class="snowflake" style="left: 60%; animation-duration: 8s"></div>
-      <div class="snowflake" style="left: 75%; animation-duration: 5s"></div>
-      <div class="snowflake" style="left: 90%; animation-duration: 7s"></div>
-      <div class="snowflake" style="left: 15%; animation-duration: 5.5s"></div>
-      <div class="snowflake" style="left: 35%; animation-duration: 8s"></div>
-      <div class="snowflake" style="left: 55%; animation-duration: 4.5s"></div>
-      <div class="snowflake" style="left: 70%; animation-duration: 9s"></div>
-      <div class="snowflake" style="left: 10%; animation-duration: 6.5s"></div>
-      <div class="snowflake" style="left: 30%; animation-duration: 7.2s"></div>
-      <div class="snowflake" style="left: 50%; animation-duration: 6.9s"></div>
-      <div class="snowflake" style="left: 66%; animation-duration: 5.1s"></div>
-      <div class="snowflake" style="left: 78%; animation-duration: 4.2s"></div>
-      <div class="snowflake" style="left: 88%; animation-duration: 8.3s"></div>
-      <div class="snowflake" style="left: 5%; animation-duration: 5.7s"></div>
-      <div class="snowflake" style="left: 20%; animation-duration: 4.8s"></div>
-      <div class="snowflake" style="left: 95%; animation-duration: 6.3s"></div>
-    </div>
-
-    <!-- Header -->
-    <header class="santa-header">
-      <div class="header-content">
-        <a href="index.html" class="back-link">
-          <span class="material-icons">arrow_back</span>
-          Back to Home
-        </a>
-        <h1>🎅 Santa Tracker 2025</h1>
-        <p>Follow Santa's journey around the world!</p>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="tracker-container">
-      <!-- Control Panel -->
-      <div class="control-panel glass-card">
-        <div class="controls">
-          <button id="play-btn" class="btn btn-primary" aria-label="Play animation">
-            <span class="material-icons">play_arrow</span>
-            Start Journey
-          </button>
-          <button id="pause-btn" class="btn btn-secondary" disabled aria-label="Pause animation">
-            <span class="material-icons">pause</span>
-            Pause
-          </button>
-          <button id="reset-btn" class="btn btn-secondary" aria-label="Reset animation">
-            <span class="material-icons">replay</span>
-            Reset
-          </button>
-          <div class="speed-control">
-            <label for="speed-slider">
-              <span class="material-icons">speed</span>
-              Speed: <span id="speed-value">1x</span>
+    <main id="main" class="subpage">
+      <canvas id="weather" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <header class="inner-title">
+          <p>Christmas Eve 2026 · Simulation</p>
+          <h1>Santa Tracker</h1>
+        </header>
+        <section class="station" aria-label="Flight controls">
+          <div class="map-frame">
+            <div
+              id="map"
+              class="leaflet-map"
+              role="region"
+              aria-label="World map of Santa’s flight. Use the stop menu for every destination."
+            ></div>
+            <button
+              id="overview"
+              class="round"
+              title="Show whole route"
+              aria-label="Show whole route"
+            ></button>
+          </div>
+          <div class="flight-card">
+            <div class="row" id="status-row">
+              <strong id="status"></strong>
+              <button
+                class="quiet"
+                id="sync"
+                title="Use the Christmas Eve schedule"
+              >
+                Use clock
+              </button>
+            </div>
+            <div class="flight-details" aria-live="polite">
+              <h2 id="city"></h2>
+              <div id="arrival"></div>
+              <p id="fact"></p>
+            </div>
+            <div class="deliveries">
+              <small>Presents delivered</small>
+              <strong id="total-deliveries"></strong>
+            </div>
+            <label for="stops">Jump to a stop</label>
+            <select id="stops"></select>
+          </div>
+          <div class="route-controls">
+            <div class="row">
+              <button class="action primary" id="play-btn">
+                Start journey
+              </button>
+              <button
+                class="round"
+                id="reset-btn"
+                aria-label="Reset journey"
+                title="Reset journey"
+              ></button>
+            </div>
+            <div class="timeline">
+              <label for="seek"
+                ><span id="current-stop"></span><span id="next-city"></span
+              ></label>
+              <input
+                type="range"
+                id="seek"
+                min="0"
+                step="0.01"
+                value="0"
+                aria-label="Flight progress"
+              />
+            </div>
+            <label class="speed"
+              >Speed
+              <select id="speed">
+                <option value=".5">0.5×</option>
+                <option selected value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="5">5×</option>
+              </select>
             </label>
-            <input
-              type="range"
-              id="speed-slider"
-              min="0.5"
-              max="3"
-              step="0.5"
-              value="1"
-              aria-label="Animation speed"
-            />
           </div>
-        </div>
-      </div>
-
-      <!-- Map and Info Container -->
-      <div class="map-info-container">
-        <!-- Map -->
-        <div id="map" class="map-container" role="application" aria-label="Santa's journey map"></div>
-
-        <!-- Location Info Panel -->
-        <aside class="location-info glass-card">
-          <h2>
-            <span class="material-icons">location_on</span>
-            Current Location
-          </h2>
-          <div id="location-details">
-            <div class="loading-state">
-              <p>🎅 Click "Start Journey" to begin tracking Santa!</p>
-            </div>
-          </div>
-          <div class="stats">
-            <div class="stat-item">
-              <span class="stat-label">Total Stops:</span>
-              <span class="stat-value" id="total-stops">15</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">Current Stop:</span>
-              <span class="stat-value" id="current-stop">0</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">Total Deliveries:</span>
-              <span class="stat-value" id="total-deliveries">0</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Legend -->
-      <div class="legend glass-card">
-        <h3>Legend</h3>
-        <div class="legend-items">
-          <div class="legend-item">
-            <span class="legend-marker current">🎅</span>
-            <span>Current Location</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-marker visited">✅</span>
-            <span>Visited</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-marker upcoming">📍</span>
-            <span>Upcoming</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-line"></span>
-            <span>Santa's Route</span>
-          </div>
-        </div>
+        </section>
+        <p class="subnote" id="schedule"></p>
       </div>
     </main>
-
-    <footer class="santa-footer">
-      <p>
-        May your <span class="highlight">agents</span> be smart and your builds
-        be serene.<br />
-        <strong>Happy Holidays 2025! 🎄</strong>
-      </p>
-    </footer>
-
-    <!-- Leaflet JS -->
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
-    <script src="santa-tracker.js"></script>
+    <script type="module" src="santa-tracker.ts"></script>
   </body>
 </html>

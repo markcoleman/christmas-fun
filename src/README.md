@@ -1,203 +1,56 @@
-# Christmas Fun MCP Server 🎄
+# Christmas Fun MCP server
 
-A festive Model Context Protocol (MCP) server that spreads holiday cheer and coding happiness! This server provides AI assistants with tools, resources, and prompts themed around Christmas and software development.
+A local [Model Context Protocol](https://modelcontextprotocol.io/) server for the December 2026 village. It runs over standard input and output. The built-in calendar, puzzles and stories need no account, network access or API key.
 
-## Features
+## Try it
 
-### 🎁 Tools
+From the repository root, run
 
-#### `get_holiday_message`
-Get a festive holiday message with coding and Christmas cheer!
-
-**Parameters:**
-- `mood` (optional): Choose between "cheerful", "motivational", or "funny"
-
-**Example:**
-```json
-{
-  "name": "get_holiday_message",
-  "arguments": {
-    "mood": "motivational"
-  }
-}
+```sh
+npm ci
+npm run test:mcp
 ```
 
-#### `check_naughty_or_nice`
-Check if a piece of code or commit message is on Santa's naughty or nice list!
-
-**Parameters:**
-- `code_or_message` (required): The code snippet or commit message to evaluate
-
-**Example:**
-```json
-{
-  "name": "check_naughty_or_nice",
-  "arguments": {
-    "code_or_message": "fix: improve test coverage and documentation"
-  }
-}
-```
-
-### 📚 Resources
-
-The server provides access to:
-
-1. **Christmas Story (English)** - `christmas://story/en`
-   - The full 2025 AI-themed Christmas story in JSON format
-   
-2. **Christmas Story (Spanish)** - `christmas://story/es`
-   - La historia navideña completa de 2025
-
-3. **ASCII Christmas Tree** - `christmas://ascii-art/tree`
-   - Festive ASCII art for your terminal
-
-### 💬 Prompts
-
-#### `festive_code_review`
-A festive code review prompt that brings holiday cheer to your PR reviews.
-
-**Arguments:**
-- `code` (required): The code to review
-
-#### `christmas_commit_message`
-Generate a festive commit message for your holiday season commits.
-
-**Arguments:**
-- `changes` (required): Description of the changes made
-
-## Usage
-
-### Building the Server
-
-```bash
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
-```
-
-### Running the Server
-
-```bash
-# Run the MCP server
-npm run mcp
-```
-
-The server communicates via stdio and follows the Model Context Protocol specification.
-
-### Using with MCP Clients
-
-The server can be used with any MCP-compatible client. Example configuration for Claude Desktop:
+The smoke test builds the server, starts it as a child process, checks the catalog, solves the first puzzle and reads the embedded HTML. For a persistent client connection, point your MCP client at `node` with the absolute path to `dist/src/mcp-server.js`. For clients that use an `mcpServers` object, this is an example configuration.
 
 ```json
 {
   "mcpServers": {
     "christmas-fun": {
       "command": "node",
-      "args": ["/path/to/christmas-fun/dist/src/mcp-server.js"]
+      "args": ["/absolute/path/to/christmas-fun/dist/src/mcp-server.js"]
     }
   }
 }
 ```
 
-Or use with the MCP Inspector for testing:
+Rebuild with `npm run build:cli` after changing the server, shared logic, stories or app. `npm run mcp` starts the built server in a terminal and waits for a client. Use the direct Node command above for client configuration so npm’s banner stays out of the protocol stream.
 
-```bash
-npx @modelcontextprotocol/inspector node dist/src/mcp-server.js
-```
+## Tools
 
-## Development
+| Name                    | Input                                                                  | Result                                                                             |
+| ----------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `north_pole_today`      | Empty object                                                           | A gift, local holiday clock and simulated Santa status                             |
+| `tree_lights`           | Optional level 1–6, ordered array of moves from A1 to C3, boolean hint | Text board, structured game state and an interactive resource for compatible hosts |
+| `get_holiday_message`   | Optional mood of `cheerful`, `motivational` or `funny`                 | A holiday greeting or joke                                                         |
+| `check_naughty_or_nice` | `code_or_message` string                                               | A playful keyword check for a snippet or commit message                            |
 
-### Running Tests
+Every Tree Lights turn includes the full move history. The server keeps no player sessions. Local clicks inside the app update that view. To continue through an assistant, supply the level and every move played so far.
 
-```bash
-npm test
-```
+## Resources
 
-### Project Structure
+| URI                                   | Contents                                                                                                                      |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `christmas://story/en`                | English illustrated story text with page numbers and timing                                                                   |
+| `christmas://story/es`                | Texto en español con números de página y tiempos de lectura                                                                   |
+| `christmas://ascii-art/tree`          | Plain-text tree                                                                                                               |
+| `christmas://flight/2026`             | Scheduled stops, UTC timestamps and fictional deliveries                                                                      |
+| `ui://christmas-fun/tree-lights.html` | Self-contained [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) with the game rules and client SDK inlined |
 
-```
-src/
-  mcp-server.ts          # Main MCP server implementation
-__tests__/
-  mcp-server.test.ts     # Tests for the MCP server
-```
+The two prompt templates are `festive_code_review` with a `code` argument and `christmas_commit_message` with a `changes` argument. The host supplies the model that answers a prompt. See [examples](EXAMPLES.md).
 
-## Examples
+## Implementation
 
-### Getting a Holiday Message
+[The server](mcp-server.ts) uses the MCP TypeScript SDK and Zod schemas. [The view](tree-app.ts) and server both use [the puzzle engine](shared/lights.ts). The build inlines the view into `dist/src/tree-lights.html`. When copying the server, retain the entire `dist` tree for its data files and use the production dependencies from the lockfile.
 
-**Request:**
-```json
-{
-  "method": "tools/call",
-  "params": {
-    "name": "get_holiday_message",
-    "arguments": {
-      "mood": "funny"
-    }
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "🎅 Santa's elves tried to debug your code but they got distracted by the gingerbread cookies. They say it looks delicious though!"
-    }
-  ]
-}
-```
-
-### Checking Code Quality
-
-**Request:**
-```json
-{
-  "method": "tools/call",
-  "params": {
-    "name": "check_naughty_or_nice",
-    "arguments": {
-      "code_or_message": "fix: improve test coverage and refactor login logic"
-    }
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "🎁 Nice list! Santa approves! Your code shows great care and attention to quality."
-    }
-  ]
-}
-```
-
-## Technical Details
-
-- **Protocol:** Model Context Protocol (MCP)
-- **Transport:** stdio
-- **Language:** TypeScript/Node.js
-- **SDK:** @modelcontextprotocol/sdk
-
-## Contributing
-
-Contributions are welcome! Please ensure:
-1. All tests pass (`npm test`)
-2. Code follows TypeScript best practices
-3. Maintain the festive spirit 🎄
-
-## License
-
-MIT - See LICENSE file for details
-
----
-
-**May your agents be smart and your builds be serene!** 🎅✨
+Runtime diagnostics go to stderr. The [in-memory tests](../__tests__/mcp-server.test.ts), [stdio client](test-mcp.ts) and [sandbox test](../e2e/embedded.spec.ts) cover different parts of the connection.

@@ -2,254 +2,140 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Christmas Fun 2025 - AI-Powered Holiday Coding</title>
-    <meta name="description" content="An AI-powered, software-engineer-themed telling of the night before Christmas 2025, featuring GitHub Copilot agents and modern tech." />
-    <!-- Google Font for a modern look -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080e2f" />
+    <title>Christmas Fun 2026 · North Pole Village</title>
+    <meta property="og:title" content="Christmas Fun 2026" />
+    <meta
+      property="og:description"
+      content="Nine stars, three arcade games and one last delivery to Zero, Lighthouse Lane."
     />
-    <!-- Swiper CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://markcoleman.github.io/christmas-fun/village-preview.jpg"
     />
-    <!-- Material Icons -->
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
+    <meta
+      property="og:image:alt"
+      content="A pixel-art winter village with a golden tree, flying reindeer and a snowman."
     />
-
-    <link href="main.css" rel="stylesheet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Fly Santa’s sleigh, light up the tree, sing carols and send a pixel postcard from the North Pole. Christmas Fun, December 2026."
+    />
+    <link rel="apple-touch-icon" href="./tree-192.png" />
+    <link rel="manifest" href="./village.webmanifest" />
+    <link rel="icon" href="./tree.svg" />
+    <link rel="preload" as="image" href="./art/village.webp" />
   </head>
-
   <body>
-    <!-- SNOW LAYER -->
-    <div class="snowfall" aria-hidden="true">
-      <!-- Snowflake divs for the effect -->
-      <div class="snowflake" style="left: 10%; animation-duration: 5s"></div>
-      <div class="snowflake" style="left: 25%; animation-duration: 6s"></div>
-      <div class="snowflake" style="left: 45%; animation-duration: 4s"></div>
-      <div class="snowflake" style="left: 60%; animation-duration: 8s"></div>
-      <div class="snowflake" style="left: 75%; animation-duration: 5s"></div>
-      <div class="snowflake" style="left: 90%; animation-duration: 7s"></div>
-      <div class="snowflake" style="left: 15%; animation-duration: 5.5s"></div>
-      <div class="snowflake" style="left: 35%; animation-duration: 8s"></div>
-      <div class="snowflake" style="left: 55%; animation-duration: 4.5s"></div>
-      <div class="snowflake" style="left: 70%; animation-duration: 9s"></div>
-      <div class="snowflake" style="left: 10%; animation-duration: 6.5s"></div>
-      <div class="snowflake" style="left: 30%; animation-duration: 7.2s"></div>
-      <div class="snowflake" style="left: 50%; animation-duration: 6.9s"></div>
-      <div class="snowflake" style="left: 66%; animation-duration: 5.1s"></div>
-      <div class="snowflake" style="left: 78%; animation-duration: 4.2s"></div>
-      <div class="snowflake" style="left: 88%; animation-duration: 8.3s"></div>
-      <div class="snowflake" style="left: 5%; animation-duration: 5.7s"></div>
-      <div class="snowflake" style="left: 20%; animation-duration: 4.8s"></div>
-      <div class="snowflake" style="left: 95%; animation-duration: 6.3s"></div>
-    </div>
-
-    <!-- Hero Section with Glassmorphism -->
-    <div class="hero">
-      <div class="hero-content">
-        <span class="hero-badge">🎄 2025 Edition</span>
-        <h1>Christmas Fun Project</h1>
-        <p>
-          An AI-powered Node.js experience with GitHub Copilot agents, festive animations, and holiday spirit
-        </p>
-        <div class="hero-cta">
-          <a
-            class="btn btn-primary"
-            href="santa-tracker.html"
-          >
-            <span class="material-icons">map</span>
-            Track Santa 🎅
-          </a>
-          <a
-            class="btn btn-primary"
-            href="karaoke.html"
-          >
-            <span class="material-icons">music_note</span>
-            Karaoke 🎤
-          </a>
-          <a
-            class="btn btn-primary"
-            href="https://github.com/markcoleman/christmas-fun"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="material-icons">code</span>
-            View on GitHub
-          </a>
+    <main id="main">
+      <section class="village" aria-label="North Pole village">
+        <div class="landscape">
+          <img
+            class="panorama"
+            src="./art/village.webp"
+            alt="A starlit Christmas village with a red toy workshop, a sparkling tree and a clock tower."
+            fetchpriority="high"
+          />
+          <button
+            class="moon"
+            aria-label="Make a wish on the moon"
+            title="Make a wish"
+          ></button>
+          <button
+            id="snowman"
+            aria-label="Greet the snowman"
+            title="Say hello!"
+          ></button>
         </div>
-      </div>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-container">
-      <!-- Feature Cards -->
-      <section class="features-section">
-        <div class="feature-card">
-          <div class="feature-icon">🤖</div>
-          <h3>AI-Powered</h3>
-          <p>Built with GitHub Copilot agents and modern AI tooling for 2025</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🚀</div>
-          <h3>MCP Ready</h3>
-          <p>Leverages Model Context Protocol for seamless AI integration</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎤</div>
-          <h3>Carol Karaoke</h3>
-          <p>Interactive sing-along with your favorite Christmas carols</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✨</div>
-          <h3>Holiday Magic</h3>
-          <p>Easter eggs, ASCII art, and festive console animations</p>
-        </div>
-      </section>
-
-      <!-- Tree Container with Glassmorphism -->
-      <section class="tree-container">
-        <div class="tree" aria-label="Star">⭐</div>
-        <pre aria-label="ASCII Christmas Tree">
-           |
-         '.'.'
-        -= o =-
-         .'.'.
-           |
-           ,
-          / \
-        .'. o'.
-       / 6 s ^.\
-      /.-.o *.-.\
-      `/. '.'9  \`
-     .'6. *  s o '.
-    /.--.s .6 .--.\
-    `/ s '. .' * .\`
-   .' o 6 .` .^ 6 s'.
-  /.---. * ^ o .----.\
-  `/s * `.^ s.' ^ * \`
- .' o , 6 `.' ^ o  6 '.
-/,-^--,  o ^ * s ,----,\
-`'-._s.;-,_6_^,-;._o.-'
-     jgs |   |
-         `"""`
-        </pre>
-      </section>
-
-      <section class="instructions">
-        <h2>Get Started</h2>
-        <p>
-          Run <code>npm install</code> and <code>npm start</code> to
-          experience the console-based holiday story featuring AI and Copilot themes.
-        </p>
-      </section>
-
-      <!-- Holiday Spirit Generator Section -->
-      <section class="spirit-generator glass-card">
-        <h2>🎄 Holiday Spirit Generator 🎅</h2>
-        <p>
-          Get into the festive mood with our interactive Holiday Spirit Generator!
-        </p>
-        
-        <div class="spirit-buttons">
-          <button class="btn btn-primary" onclick="showJoke()">
-            <span class="material-icons">sentiment_very_satisfied</span>
-            Tell Me a Joke
-          </button>
-          <button class="btn btn-primary" onclick="showTrivia()">
-            <span class="material-icons">lightbulb</span>
-            Share Trivia
-          </button>
-          <button class="btn btn-primary" onclick="showActivity()">
-            <span class="material-icons">celebration</span>
-            Suggest Activity
-          </button>
-        </div>
-
-        <div id="spirit-output" class="spirit-output"></div>
-
-        <!-- Countdown Section -->
-        <div class="countdown-section">
-          <h3>⏰ New Year's Countdown</h3>
-          <div id="countdown-display" class="countdown-display">
-            <div class="countdown-item">
-              <span id="days" class="countdown-number">-</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-item">
-              <span id="hours" class="countdown-number">-</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-item">
-              <span id="minutes" class="countdown-number">-</span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-            <div class="countdown-item">
-              <span id="seconds" class="countdown-number">-</span>
-              <span class="countdown-label">Seconds</span>
-            </div>
+        <button
+          class="moon mobile-moon"
+          aria-label="Make a wish on the moon"
+          title="Make a wish"
+        ></button>
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <a class="flyby" href="santa-tracker.html" aria-label="Follow Santa"
+          ><canvas width="108" height="38" aria-hidden="true"></canvas
+        ></a>
+        <div class="title-block">
+          <div class="edition">
+            <i></i><span id="season">December 2026</span><i></i>
           </div>
+          <h1>Christmas Fun</h1>
+          <div class="clock" role="timer" aria-label="Countdown to Christmas">
+            <div><b id="days">00</b><span>Days</span></div>
+            <div><b id="hours">00</b><span>Hours</span></div>
+            <div><b id="minutes">00</b><span>Mins</span></div>
+            <div><b id="seconds">00</b><span>Secs</span></div>
+          </div>
+          <div id="greeting" hidden>Merry Christmas!</div>
+        </div>
+        <div class="destinations">
+          <a class="pin arcade" href="#arcade" data-pixel="pad"
+            >Holiday Arcade</a
+          >
+          <a class="pin daily" href="#gift" data-pixel="gift">Daily Gift</a>
+          <a class="pin office" href="#card" data-pixel="mail">Post Office</a>
         </div>
       </section>
-
-      <section class="about glass-card">
-        <h2>About This Project</h2>
-        <p>
-          The "Christmas Fun 2025" app celebrates the year of AI agents! It features
-          ASCII art, timed delays, environment-based "Easter eggs," and references
-          to GitHub Copilot, MCP (Model Context Protocol), and agentic workflows.
-        </p>
-        <p>
-          This year's edition embraces the latest 2025 tech trends: AI pair programming,
-          coding agents, and the magic of automated code reviews.
-        </p>
-      </section>
-
-      <!-- RELEASES SECTION -->
-      <section class="releases-container glass-card">
-        <h2>Recent Releases</h2>
-
-        <!-- Swiper -->
-        <div class="swiper mySwiper">
-          <div class="swiper-wrapper" id="release-list">
-            <!-- Slides will be injected here dynamically -->
-            <div class="swiper-slide">
-              <div class="card">
-                <div class="card-content">
-                  <span class="card-title">Loading releases...</span>
-                </div>
+      <div class="wrap home">
+        <section id="arcade">
+          <div class="section-heading">
+            <h2 data-pixel="pad">Holiday Arcade</h2>
+            <button class="quiet" id="random">Surprise me</button>
+          </div>
+          <div class="games">
+            <a href="#dash" class="game-card">
+              <span class="cover sleigh"></span>
+              <span class="caption"
+                ><span
+                  ><strong>Sleigh Dash</strong
+                  ><small>Catch presents in midair.</small></span
+                ></span
+              >
+            </a>
+            <a href="#match" class="game-card">
+              <span class="cover gifts"></span>
+              <span class="caption"
+                ><span
+                  ><strong>Gift Match</strong
+                  ><small>Unwrap every matching pair.</small></span
+                ></span
+              >
+            </a>
+            <a href="#lights" class="game-card">
+              <span class="cover lights"></span>
+              <span class="caption"
+                ><span
+                  ><strong>Tree Lights</strong
+                  ><small>Solve six sparkling puzzles.</small></span
+                ></span
+              >
+            </a>
+          </div>
+        </section>
+        <section id="spirit">
+          <div class="section-heading">
+            <h2 data-pixel="bell">Holiday Spirit</h2>
+          </div>
+          <div class="spirit-box">
+            <div>
+              <div class="row">
+                <button class="action" data-kind="joke">Joke</button>
+                <button class="action" data-kind="trivia">Trivia</button>
+                <button class="action" data-kind="activity">Activity</button>
               </div>
+              <p id="surprise" aria-live="polite"></p>
+            </div>
+            <div class="new-year">
+              <span id="new-year-title"></span><strong id="new-year"></strong>
             </div>
           </div>
-
-          <!-- Add Pagination -->
-          <div class="swiper-pagination"></div>
-        </div>
-      </section>
-
-      <footer>
-        <p>
-          May your <span class="highlight">agents</span> be smart and your
-          builds be serene.<br />
-          <strong>Happy Holidays 2025! 🎄</strong>
-        </p>
-      </footer>
+        </section>
+      </div>
     </main>
-
-    <!-- Showdown for Markdown -> HTML -->
-    <script src="https://cdn.jsdelivr.net/npm/showdown@2.1.0/dist/showdown.min.js"></script>
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <!-- Holiday Spirit Generator -->
-    <script src="spirit-generator.js"></script>
-
-    <script src="main.js"></script>
+    <script type="module" src="main.ts"></script>
   </body>
 </html>
