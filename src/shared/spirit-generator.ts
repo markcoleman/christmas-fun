@@ -5,31 +5,79 @@
 
 // Christmas-themed jokes
 const jokes = [
-  "Why is Christmas just like a day at the office? You do all the work and the fat guy in the suit gets all the credit.",
+  "Why did the elf bring a ladder to the office? To reach the cloud!",
   "What do you call an obnoxious reindeer? Rude-olph!",
   "Why did the developer go broke during Christmas? Because he used up all his cache!",
   "What's a programmer's favorite Christmas carol? 'While(true) { bells.ring() }'",
   "Why do coders prefer dark mode during the holidays? Because light attracts bugs, even in December!",
   "What did the Git commit say on Christmas? 'Merge Christmas!'",
   "Why was the computer cold at Christmas? It left its Windows open!",
-  "What's Santa's favorite programming language? Rust - it's memory-safe for his naughty and nice list!",
-  "Why don't programmers like Christmas decorations? Too many hanging ornaments - they prefer async/await!",
+  "Why did Santa move the presents to the cloud? The sleigh was running out of storage.",
+  "Why did Pip keep his code in the freezer? He heard there was a feature freeze.",
+  "Which key opens Santa’s workshop? The one under the space bar. Please stop telling everyone.",
+  "How do elves keep their branches tidy? They git prune.",
+  "Pip filed a bug against the advent calendar. It only lets him open one window at a time.",
+  "My snowman passed every test in staging. Production was in Florida.",
   "What do you call a cat on Christmas Eve? Santa Claws!",
 ];
 
-// Christmas trivia facts
-const triviaFacts = [
-  "The tradition of putting up a Christmas tree originated in Germany in the 16th century.",
-  "Jingle Bells was originally written for Thanksgiving, not Christmas!",
-  "The first artificial Christmas tree was made in Germany using goose feathers dyed green.",
-  "In Japan, it's a popular tradition to eat KFC for Christmas dinner.",
-  "The world's largest Christmas stocking measured 168 feet and 5.5 inches long and 70 feet and 4.5 inches wide.",
-  "The abbreviation 'Xmas' comes from the Greek letter Chi (X), which is the first letter of 'Christ' in Greek.",
-  "The song 'White Christmas' by Bing Crosby is the best-selling single of all time with over 50 million copies sold.",
-  "In Ukraine, it's traditional to decorate Christmas trees with artificial spider webs for good luck.",
-  "The tradition of hanging stockings comes from a legend about Saint Nicholas helping a poor family.",
-  "The first electric Christmas lights were created by Thomas Edison's associate, Edward H. Johnson, in 1882.",
+// Keep the sources beside the holiday facts so the village can link to them.
+const cards = [
+  "Victoria and Albert Museum",
+  "https://www.vam.ac.uk/articles/the-first-christmas-card",
 ];
+const lights = [
+  "Library of Congress",
+  "https://blogs.loc.gov/loc/2020/12/a-seasonal-perennial-who-invented-christmas-tree-lights/",
+];
+const orbit = [
+  "NASA",
+  "https://www.nasa.gov/history/space-station-20th-music-on-iss/",
+];
+const triviaFacts = [
+  [
+    "Glassmakers in Germany once blew tiny glass fruits and nuts to hang on Christmas trees.",
+    "Wiener Museum",
+    "https://www.wmoda.com/trimming-the-tree/",
+  ],
+  [
+    "A harmonica and a handful of bells went into orbit with Gemini 6. In December 1965, the astronauts surprised Mission Control with “Jingle Bells.”",
+    ...orbit,
+  ],
+  [
+    "“Jingle Bells” first appeared in print under another title, “The One Horse Open Sleigh.”",
+    "Library of Congress",
+    "https://blogs.loc.gov/music/2010/12/jingle-bells/",
+  ],
+  [
+    "In 1882, Edward Johnson wired 80 red, white and blue bulbs by hand. His Christmas tree even spun around.",
+    ...lights,
+  ],
+  [
+    "The artist who drew Henry Cole’s 1843 Christmas card signed his copy with a tiny self-portrait. Try that on a stamp!",
+    ...cards,
+  ],
+  [
+    "Charles Dickens published A Christmas Carol the same year Henry Cole sent his first Christmas cards, in 1843.",
+    ...cards,
+  ],
+  [
+    "Train passengers passing Edison’s lab in 1880 got a Christmas light show from the electric bulbs strung outside.",
+    ...lights,
+  ],
+  [
+    "The harmonica played in orbit for Christmas in 1965 had just eight notes.",
+    ...orbit,
+  ],
+  [
+    "Henry Cole had a thousand Christmas cards printed in 1843, each with space to write a personal greeting.",
+    ...cards,
+  ],
+];
+export function triviaSource(fact: string) {
+  const entry = triviaFacts.find(([text]) => text === fact);
+  return entry ? { name: entry[1], url: entry[2] } : null;
+}
 
 // Festive activity suggestions
 const activities = [
@@ -64,7 +112,7 @@ export function generateJoke(): string {
  */
 export function randomTrivia(): string {
   const randomIndex = Math.floor(Math.random() * triviaFacts.length);
-  return triviaFacts[randomIndex];
+  return triviaFacts[randomIndex][0];
 }
 
 /**
@@ -81,7 +129,10 @@ export function suggestActivity(): string {
  * @param targetDate - The target date (default: New Year's Day)
  * @returns An object with countdown information
  */
-export function getCountdown(targetDate?: Date): {
+export function getCountdown(
+  targetDate?: Date,
+  now = new Date(),
+): {
   days: number;
   hours: number;
   minutes: number;
@@ -89,7 +140,6 @@ export function getCountdown(targetDate?: Date): {
   totalSeconds: number;
   formatted: string;
 } {
-  const now = new Date();
   const target = targetDate || new Date(now.getFullYear() + 1, 0, 1); // Default to next New Year
   const diff = target.getTime() - now.getTime();
 
@@ -113,7 +163,14 @@ export function getCountdown(targetDate?: Date): {
   const remainingMinutes = minutes % 60;
   const remainingSeconds = seconds % 60;
 
-  const formatted = `${days} days, ${remainingHours} hours, ${remainingMinutes} minutes, ${remainingSeconds} seconds`;
+  const unit = (n: number, label: string) =>
+    n + " " + label + (n === 1 ? "" : "s");
+  const formatted = [
+    unit(days, "day"),
+    unit(remainingHours, "hour"),
+    unit(remainingMinutes, "minute"),
+    unit(remainingSeconds, "second"),
+  ].join(", ");
 
   return {
     days,

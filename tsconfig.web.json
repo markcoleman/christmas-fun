@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "types": ["vite/client", "node"]
+  },
+  "include": [
+    "docs/**/*.ts",
+    "e2e/**/*.ts",
+    "__tests__/**/*.ts",
+    "*.config.ts"
+  ],
+  "exclude": []
+}

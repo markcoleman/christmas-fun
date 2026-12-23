@@ -1,49 +1,73 @@
 {
-    "name": "my-christmas-project",
-    "version": "1.0.0",
-    "type": "module",
-    "description": "An unusual, software-engineer-themed telling of the night before Christmas",
-    "main": "index.js",
-    "scripts": {
-        "build": "tsc && copyfiles story.*.json carols.json dist",
-        "start": "npm run build && node dist/index.js",
-        "karaoke": "npm run build && node dist/karaoke.js",
-        "test": "vitest --run --coverage",
-        "mcp": "node dist/src/mcp-server.js",
-        "test:mcp": "npm run build && node dist/src/test-mcp.js"
-    },
-    "keywords": [
-        "Christmas",
-        "Node.js",
-        "Software Engineer",
-        "DevContainer"
+  "name": "christmas-fun",
+  "version": "2026.12.0",
+  "type": "module",
+  "description": "Christmas Fun 2026 • A playable North Pole village, a bilingual coding story, and a holiday MCP server",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "npm run build:cli && npm run build:web",
+    "build:cli": "tsc && node scripts/mcp-app.mjs",
+    "build:web": "tsc -p tsconfig.web.json && vite build && node scripts/offline.mjs",
+    "showcase": "npm run build:web && node scripts/showcase.mjs",
+    "check": "eslint scripts && npm run build && npm test && node dist/src/test-mcp.js",
+    "start": "npm run build:cli && node dist/index.js",
+    "karaoke": "npm run build:cli && node dist/karaoke.js",
+    "test": "vitest run --coverage",
+    "test:e2e": "npm run build && playwright test",
+    "mcp": "node dist/src/mcp-server.js",
+    "test:mcp": "npm run build:cli && node dist/src/test-mcp.js"
+  },
+  "keywords": [
+    "Christmas",
+    "Node.js",
+    "Software Engineer",
+    "DevContainer"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/core": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "chalk": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.2",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.5",
+    "@types/topojson-client": "^3.1.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "husky": "^9.1.7",
+    "leaflet": "^1.9.4",
+    "lint-staged": "^16.2.7",
+    "lucide": "^1.96.0",
+    "prettier": "^3.7.4",
+    "topojson-client": "^3.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
     ],
-    "author": "Your Name",
-    "license": "MIT",
-    "dependencies": {
-        "@modelcontextprotocol/sdk": "^1.25.2",
-        "chalk": "^5.6.2"
-    },
-    "devDependencies": {
-        "@eslint/js": "^9.39.2",
-        "@vitest/coverage-v8": "^3.2.4",
-        "copyfiles": "^2.4.1",
-        "eslint": "^9.39.2",
-        "globals": "^16.5.0",
-        "husky": "^9.1.7",
-        "lint-staged": "^16.2.7",
-        "prettier": "^3.7.4",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.9.3",
-        "vitest": "^3.1.3"
-    },
-    "lint-staged": {
-        "*.{js,jsx,mjs,ts,tsx}": [
-            "eslint --fix",
-            "prettier --write"
-        ],
-        "*.{css,scss,html,md}": [
-            "prettier --write"
-        ]
-    }
+    "*.{ts,tsx,css,scss,html,md}": [
+      "prettier --write"
+    ]
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  }
 }

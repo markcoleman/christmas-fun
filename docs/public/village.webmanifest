@@ -1,0 +1,19 @@
+{
+  "name": "Christmas Fun 2026",
+  "short_name": "Christmas Fun",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080f2c",
+  "theme_color": "#080e2f",
+  "icons": [
+    { "src": "tree-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "tree-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Holiday Arcade", "url": "./#arcade" },
+    { "name": "Santa Tracker", "url": "./santa-tracker.html" },
+    { "name": "Carol Karaoke", "url": "./karaoke.html" }
+  ]
+}

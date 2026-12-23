@@ -5,6 +5,7 @@ describe("Night Before Christmas Script", () => {
   let logSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
+    vi.stubEnv("LANGUAGE", "en");
     // Clear environment vars
     delete process.env.RUN_EASTER_EGG;
     delete process.env.ONCALL;
@@ -15,13 +16,14 @@ describe("Night Before Christmas Script", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     // Restore original console.log
     logSpy.mockRestore();
   });
 
   it("prints the final Merry Christmas message before the test ends", async () => {
     await main();
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain("** 🎄 Merry Christmas & Happy Coding! 🎄 **");
   });
 
@@ -30,7 +32,7 @@ describe("Night Before Christmas Script", () => {
 
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain(
       "🔎 Easter Egg #1 found: RUN_EASTER_EGG variable is set!",
     );
@@ -44,7 +46,7 @@ describe("Night Before Christmas Script", () => {
 
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain("🔔 Easter Egg #3: You are on-call tonight!");
     expect(allLogs).toContain(
       "Better keep one eye on your pager, just in case of an alert.",
@@ -54,7 +56,7 @@ describe("Night Before Christmas Script", () => {
   it('does NOT log on-call lines if ONCALL is not "true"', async () => {
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).not.toContain("🔔 Easter Egg #3: You are on-call tonight!");
     expect(allLogs).not.toContain(
       "Better keep one eye on your pager, just in case of an alert.",
@@ -67,7 +69,7 @@ describe("Night Before Christmas Script", () => {
 
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain(
       "*** Debug Log: Santa has spontaneously triggered a hotfix ***",
     );
@@ -78,7 +80,7 @@ describe("Night Before Christmas Script", () => {
 
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).not.toContain(
       "*** Debug Log: Santa has spontaneously triggered a hotfix ***",
     );
@@ -87,7 +89,7 @@ describe("Night Before Christmas Script", () => {
   it("uses the default 92.3% when CODE_COVERAGE is not set", async () => {
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain("PS: Santa says code coverage is at 92.3%");
   });
 
@@ -96,7 +98,7 @@ describe("Night Before Christmas Script", () => {
 
     await main();
 
-    const allLogs = logSpy.mock.calls.flatMap((call) => call).join("\n");
+    const allLogs = logSpy.mock.calls.flat().join("\n");
     expect(allLogs).toContain("PS: Santa says code coverage is at 100%");
   });
 });

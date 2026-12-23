@@ -90,7 +90,7 @@ describe("Holiday Spirit Generator", () => {
     beforeEach(() => {
       // Mock the current date to a fixed point for consistent testing
       vi.useFakeTimers();
-      vi.setSystemTime(new Date("2025-12-25T12:00:00Z"));
+      vi.setSystemTime(new Date("2026-12-25T12:00:00"));
     });
 
     it("returns an object with countdown properties", () => {
@@ -120,7 +120,7 @@ describe("Holiday Spirit Generator", () => {
     });
 
     it("calculates countdown to a custom date", () => {
-      const targetDate = new Date("2025-12-31T12:00:00Z");
+      const targetDate = new Date("2026-12-31T12:00:00");
       const countdown = getCountdown(targetDate);
       expect(countdown.days).toBe(6);
       expect(countdown.hours).toBe(0);
@@ -129,7 +129,7 @@ describe("Holiday Spirit Generator", () => {
     });
 
     it("handles past dates correctly", () => {
-      const pastDate = new Date("2025-12-20T12:00:00Z");
+      const pastDate = new Date("2026-12-20T12:00:00");
       const countdown = getCountdown(pastDate);
       expect(countdown.days).toBe(0);
       expect(countdown.hours).toBe(0);

@@ -1,0 +1,336 @@
+.storybook,
+.post-office {
+  width: min(92vw, 680px);
+}
+.lighthouse {
+  width: min(92vw, 800px);
+}
+.lighthouse .illustration {
+  background-position: 99% 99%;
+}
+.lighthouse canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lighthouse .row {
+  justify-content: center;
+}
+#answering {
+  color: #fff7df;
+  font-size: 18px;
+  min-height: 3em;
+  text-align: center;
+  text-wrap: balance;
+}
+.illustration {
+  background: url(./art/story.webp) no-repeat;
+  background-size: 203% auto;
+  aspect-ratio: 2.05;
+  border-radius: 12px;
+}
+.verse {
+  font-size: clamp(16px, 2.1vw, 19px);
+  line-height: 1.7;
+  white-space: pre-line;
+  min-height: 6.8em;
+  color: #fff7df;
+  text-align: center;
+  text-wrap: pretty;
+}
+.language {
+  gap: 6px;
+}
+.language button,
+.designs button {
+  font-size: 14px;
+  padding: 7px 12px;
+  min-height: 39px;
+}
+.language button[aria-pressed="true"],
+.designs button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #27345a;
+}
+#listen {
+  margin-left: auto;
+}
+.book-steps {
+  justify-content: space-between;
+}
+#page-count {
+  color: var(--ice);
+  font-variant-numeric: tabular-nums;
+}
+.gift-panel .panel-content {
+  justify-items: center;
+  text-align: center;
+  background: radial-gradient(circle at 50% 35%, #314b8f, transparent 50%);
+  padding-block: 35px;
+}
+.postmark {
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+#parcel img {
+  animation: bob 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #ffdf7836);
+  pointer-events: none;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+}
+#contents {
+  animation: enter 0.3s;
+}
+#contents h3 {
+  color: var(--gold);
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+#contents p {
+  font-size: 18px;
+  max-width: 36ch;
+}
+.addresses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#card-preview {
+  display: block;
+  width: min(100%, 50svh);
+  margin: auto;
+  box-shadow: 0 5px 0 #0c122e;
+  border-radius: 6px;
+}
+.post-office .panel-content {
+  gap: 13px;
+}
+.designs {
+  justify-content: center;
+  gap: 7px;
+}
+@media (max-width: 530px) {
+  .verse {
+    text-align: left;
+    line-height: 1.55;
+  }
+  .post-office .designs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .post-office .panel-content {
+    gap: 10px;
+  }
+  .language button,
+  .designs button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .post-office .action {
+    padding: 8px 11px;
+  }
+  #card-preview {
+    width: min(100%, 40svh);
+  }
+}
+.letter,
+.supplies {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+.post-office .letter .row {
+  gap: 8px;
+}
+.stamp-editor {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 18px;
+}
+.drawing {
+  width: min(100%, 330px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  aspect-ratio: 1;
+  touch-action: none;
+  user-select: none;
+  background: #112550;
+}
+.drawing button {
+  border: 0.5px solid #141e4629;
+}
+.drawing button:focus-visible {
+  outline: 3px solid #323984;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px white;
+  position: relative;
+}
+.paint {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.paint button {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid #a4c3f2;
+  color: var(--night);
+}
+.paint button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #14234b,
+    0 0 0 4px var(--gold);
+}
+.paint button:focus-visible {
+  outline-color: white;
+}
+@media (min-width: 810px) {
+  .post-office {
+    width: min(94vw, 1000px);
+  }
+  .post-office .panel-content,
+  .stamp-editor {
+    grid-template-columns: minmax(0, 1.25fr) minmax(335px, 1fr);
+    align-items: center;
+    gap: 26px;
+    padding: 26px;
+  }
+  .post-office .letter .row {
+    justify-content: flex-start;
+  }
+  .post-office .designs button {
+    padding-inline: 10px;
+  }
+  #card-preview {
+    width: 100%;
+  }
+  .post-office.editing {
+    width: min(92vw, 820px);
+  }
+  .supplies {
+    gap: 22px;
+  }
+}
+@media (max-width: 809px) {
+  .post-office .letter {
+    gap: 10px;
+  }
+  .post-office .letter .row {
+    gap: 6px;
+  }
+  .stamp-editor {
+    width: min(410px, 100%);
+    margin: auto;
+  }
+}
+@media (max-width: 360px) {
+  .post-office .action {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .post-office .action svg {
+    display: none;
+  }
+  .panel-top h2 {
+    font-size: 26px;
+  }
+  .panel-top {
+    padding: 10px 13px;
+    gap: 6px;
+  }
+  .storybook .panel-content {
+    padding: 12px;
+    gap: 9px;
+  }
+  .verse {
+    font-size: 15px;
+    line-height: 1.36;
+  }
+  .supplies {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .stamp-editor {
+    padding: 12px;
+    gap: 14px;
+  }
+}
+.map-picture {
+  background: url(./art/story.webp) 1% 50% / 203% auto no-repeat;
+  aspect-ratio: 2.15;
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.stops {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: min(0.8vw, 9px);
+  background: linear-gradient(transparent, #060e2f);
+  font: 400 clamp(18px, 4vw, 27px)/1 var(--display);
+}
+.stops span {
+  padding: 5px 1px;
+  min-width: min(3.8vw, 34px);
+  color: #bfceef;
+  background: #101d3e;
+  text-decoration: line-through;
+  border-radius: 7px;
+}
+.stops span:last-child {
+  padding-inline: 5px;
+}
+.stops .included {
+  text-decoration: none;
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffc04166;
+  color: #221a39;
+}
+.route-puzzle {
+  text-align: center;
+  text-wrap: balance;
+}
+.rules {
+  justify-content: center;
+  gap: 7px;
+}
+.rules button {
+  font-family: monospace;
+  white-space: nowrap;
+}
+.reply {
+  min-height: 3em;
+  color: var(--ice);
+}
+.reply.correct {
+  color: var(--mint);
+}
+@media (max-width: 580px) {
+  .rules {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .rules button {
+    padding: 6px;
+    min-height: 39px;
+  }
+  .stops {
+    padding: 8px 0;
+  }
+  .map-picture {
+    aspect-ratio: 1.98;
+  }
+}

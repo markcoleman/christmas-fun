@@ -1,147 +1,151 @@
 [
-    {
-      "text": "Once upon a time, in a codebase far, far away...\n",
-      "color": "cyan",
-      "delay": 1000
-    },
-    {
-      "text": "It was the night before Christmas 2025, and all through the repo...",
-      "color": "cyan",
-      "delay": 1000
-    },
-    {
-      "text": "Not a single pipeline was failing—Copilot had fixed them, you know.\n",
-      "color": "cyan",
-      "delay": 1500
-    },
-    {
-      "text": "Pull requests were hung by the pipeline with care,",
-      "color": "green",
-      "delay": 1000
-    },
-    {
-      "text": "In hopes that the AI agent soon would be there.",
-      "color": "green",
-      "delay": 1500
-    },
-    {
-      "text": "The engineers were nestled all snug at their desks,",
-      "color": "green",
-      "delay": 1000
-    },
-    {
-      "text": "While visions of MCP tools danced in their heads.\n",
-      "color": "green",
-      "delay": 1500
-    },
-    {
-      "text": "With Copilot reviews done and commit messages read,",
-      "color": "green",
-      "delay": 1000
-    },
-    {
-      "text": "They took a quick nap, trusting the agent to fix the thread.",
-      "color": "green",
-      "delay": 1500
-    },
-    {
-      "text": "When out on the Slack channel there arose such a clatter,",
-      "color": "yellow",
-      "delay": 1000
-    },
-    {
-      "text": "I sprang from my standing desk to see what was the matter.\n",
-      "color": "yellow",
-      "delay": 1500
-    },
-    {
-      "text": "Away to the terminal I flew like a flash,",
-      "color": "yellow",
-      "delay": 1000
-    },
-    {
-      "text": "Tore open VS Code, hoping the LLM didn't crash.",
-      "color": "yellow",
-      "delay": 1500
-    },
-    {
-      "text": "The moon on the bytes of the AI-generated code,",
-      "color": "blue",
-      "delay": 1000
-    },
-    {
-      "text": "Gave the luster of midnight releases about to explode.\n",
-      "color": "blue",
-      "delay": 1500
-    },
-    {
-      "text": "When, what to my wondering eyes should appear,",
-      "color": "blue",
-      "delay": 1000
-    },
-    {
-      "text": "But a GitHub Copilot agent, and eight fresh pull requests, oh dear!",
-      "color": "blue",
-      "delay": 1500
-    },
-    {
-      "text": "With a little old coding agent, so agile and quick,",
-      "color": "blue",
-      "delay": 1000
-    },
-    {
-      "text": "I knew in a moment it must be St. Nick... Wait, that's not quite right...\n",
-      "color": "blue",
-      "delay": 1500
-    },
-    {
-      "text": "Actually, it was Copilot, wearing a Santa hat!",
-      "color": "magenta",
-      "delay": 1000
-    },
-    {
-      "text": "It whistled, and shouted, 'All workflows are green, how about that!'",
-      "color": "magenta",
-      "delay": 1500
-    },
-    {
-      "text": "It ran all the lints with agentic precision so brave,",
-      "color": "magenta",
-      "delay": 1000
-    },
-    {
-      "text": "Deploying fresh code from GitHub Actions to live.\n",
-      "color": "magenta",
-      "delay": 1500
-    },
-    {
-      "text": "\n----------------------------------------\n",
-      "color": "red",
-      "delay": 0
-    },
-    {
-      "text": "Happy Holidays 2025 from your AI-powered dev environment!",
-      "color": "bold",
-      "delay": 0
-    },
-    {
-      "text": "May your agents be smart and your builds be serene!",
-      "color": "bold",
-      "delay": 0
-    },
-    {
-      "text": "\n----------------------------------------\n",
-      "color": "red",
-      "delay": 0
-    },
-    {
-      "text": "~ End of our unusual tale ~\n",
-      "color": "cyanBright",
-      "delay": 1000
-    },
-    {
-      "text": "** 🎄 Merry Christmas & Happy Coding! 🎄 **",
-      "color": "whiteBright",
-      "delay": 0
-    }
-  ]
+  {
+    "text": "’Twas Christmas Eve, twenty twenty-six.",
+    "page": 1,
+    "color": "cyan",
+    "delay": 1100
+  },
+  {
+    "text": "I’d closed the last ticket and pushed the last fix.",
+    "page": 1,
+    "color": "cyan",
+    "delay": 1100
+  },
+  {
+    "text": "My boots were downstairs and my hat on the rack",
+    "page": 1,
+    "color": "cyan",
+    "delay": 1100
+  },
+  {
+    "text": "when a twig tapped the window. I tapped the glass back.\n",
+    "page": 1,
+    "color": "cyan",
+    "delay": 1600
+  },
+  {
+    "text": "There stood Pip in his scarf, with a box and a frown.",
+    "page": 2,
+    "color": "green",
+    "delay": 1100
+  },
+  {
+    "text": "“You’ve missed one! I chased you halfway through town!”",
+    "page": 2,
+    "color": "green",
+    "delay": 1100
+  },
+  {
+    "text": "The tag read, in ink just beginning to freeze,",
+    "page": 2,
+    "color": "green",
+    "delay": 1100
+  },
+  {
+    "text": "“For the keeper at Zero, Lighthouse Lane, please.”\n",
+    "page": 2,
+    "color": "green",
+    "delay": 1600
+  },
+  {
+    "text": "I woke up Copilot. We checked the whole street.",
+    "page": 3,
+    "color": "yellow",
+    "delay": 1100
+  },
+  {
+    "text": "There were nine little houses, all tidy and neat.",
+    "page": 3,
+    "color": "yellow",
+    "delay": 1100
+  },
+  {
+    "text": "My agent pulled maps through an MCP tool.",
+    "page": 3,
+    "color": "yellow",
+    "delay": 1100
+  },
+  {
+    "text": "Every route started at one. That was odd. Whose rule?\n",
+    "page": 3,
+    "color": "yellow",
+    "delay": 1600
+  },
+  {
+    "text": "Then I spotted the line I had written in May.",
+    "page": 4,
+    "color": "magenta",
+    "delay": 1100
+  },
+  {
+    "text": "If a number looked empty, we threw it away!",
+    "page": 4,
+    "color": "magenta",
+    "delay": 1100
+  },
+  {
+    "text": "And zero looked empty. Pip shook his head.",
+    "page": 4,
+    "color": "magenta",
+    "delay": 1100
+  },
+  {
+    "text": "“Have you tried counting snowmen from zero?” he said.\n",
+    "page": 4,
+    "color": "magenta",
+    "delay": 1600
+  },
+  {
+    "text": "One test and one fix, and a pin lit the screen.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
+  },
+  {
+    "text": "We flew to a lighthouse where no pin had been.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
+  },
+  {
+    "text": "The keeper unwrapped a small brass telescope.",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1100
+  },
+  {
+    "text": "She pointed it north, past the very last slope.\n",
+    "page": 5,
+    "color": "greenBright",
+    "delay": 1600
+  },
+  {
+    "text": "“Every year I watch you fly off on your own.",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "I wanted to see that you made it back home.”",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "So now, when we land, Pip and I flash a light.",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1100
+  },
+  {
+    "text": "And a light by the sea flashes back. Good night.\n",
+    "page": 6,
+    "color": "whiteBright",
+    "delay": 1600
+  },
+  {
+    "text": "** 🎄 Merry Christmas & Happy Coding! 🎄 **",
+    "color": "bold",
+    "delay": 0
+  }
+]

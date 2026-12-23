@@ -5,7 +5,7 @@ import chalk from "chalk";
  * A festive ASCII Christmas tree
  * Using escaped string for reliable rendering
  */
-const rawChristmasTree = `
+export const rawChristmasTree = `
            |
          '.'.'
         -= o =-
@@ -34,15 +34,20 @@ const rawChristmasTree = `
  * Apply colors to the Christmas tree
  */
 export const christmasTree: string = rawChristmasTree
-  .split('\n')
+  .split("\n")
   .map((line, index) => {
     // Color the top star/trunk yellow, rest of tree green
-    if (index === 0 || index === 1 || line.includes('jgs') || line.includes('"""')) {
+    if (
+      index === 0 ||
+      index === 1 ||
+      line.includes("jgs") ||
+      line.includes('"""')
+    ) {
       return chalk.yellow(line);
     }
     return chalk.greenBright(line);
   })
-  .join('\n');
+  .join("\n");
 
 /**
  * A simple Santa Claus ASCII

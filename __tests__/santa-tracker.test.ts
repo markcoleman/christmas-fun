@@ -99,9 +99,9 @@ describe("Santa Tracker - Journey Data", () => {
     journeyData.forEach((stop) => {
       expect(stop.funFact.length).toBeGreaterThan(0);
       // Fun facts should contain some text, not just emojis
-      expect(stop.funFact.replace(/[\u{1F300}-\u{1F9FF}]/gu, "").trim().length).toBeGreaterThan(
-        10,
-      );
+      expect(
+        stop.funFact.replace(/[\u{1F300}-\u{1F9FF}]/gu, "").trim().length,
+      ).toBeGreaterThan(10);
     });
   });
 
@@ -139,10 +139,10 @@ describe("Santa Tracker - HTML Files", () => {
     expect(htmlContent).toContain("leaflet");
   });
 
-  it("should include santa-tracker.js script", () => {
+  it("should include santa-tracker.ts script", () => {
     const htmlPath = path.join(__dirname, "../docs/santa-tracker.html");
     const htmlContent = fs.readFileSync(htmlPath, "utf-8");
-    expect(htmlContent).toContain("santa-tracker.js");
+    expect(htmlContent).toContain("santa-tracker.ts");
   });
 
   it("should have santa-tracker.css file", () => {
@@ -150,8 +150,8 @@ describe("Santa Tracker - HTML Files", () => {
     expect(fs.existsSync(cssPath)).toBe(true);
   });
 
-  it("should have santa-tracker.js file", () => {
-    const jsPath = path.join(__dirname, "../docs/santa-tracker.js");
+  it("should have santa-tracker.ts file", () => {
+    const jsPath = path.join(__dirname, "../docs/santa-tracker.ts");
     expect(fs.existsSync(jsPath)).toBe(true);
   });
 
